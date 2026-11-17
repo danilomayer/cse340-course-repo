@@ -1,4 +1,6 @@
-import { Pool } from 'pg';
+import pg from 'pg';
+
+const { Pool } = pg;
 
 /**
  * Connection pool for PostgreSQL database.
@@ -11,23 +13,15 @@ import { Pool } from 'pg';
  * The connection string format is:
  * postgresql://username:password@host:port/database
  */
-const pool = new Pool({
-    connectionString: process.env.DB_URL || process.env.DATABASE_URL,
-    ssl: true
-});
 
-/**
- * Common SSL Issue:
- *
- * You may encounter SSL connection errors depending on your operating system, Node.js
- * version, or PostgreSQL server settings. If you have confirmed your credentials are
- * correct but still see SSL errors, try updating the 'ssl' property in the Pool
- * configuration above to:
- *
- * ssl: {
- *     rejectUnauthorized: false
- * }
- */
+const connectionString = process.env.DATABASE_URL || process.env.DB_URL;
+
+const pool = new Pool({
+    connectionString,
+    ssl: connectionString && !connectionString.includes('localhost')
+        ? { rejectUnauthorized: false }
+        : false
+});
 
 /**
  * Since we will modify the normal pool object in development mode, we need to create and

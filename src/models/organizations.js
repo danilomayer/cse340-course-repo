@@ -1,14 +1,15 @@
-import db from './db.js'
+import db from './db.js';
 
 const getAllOrganizations = async () => {
-    const query = `
+  const query = `
         SELECT organization_id, name, description, contact_email, logo
-      FROM public.organization;
+        FROM public.organization
+        ORDER BY name;
     `;
 
-    const result = await db.query(query);
+  const result = await db.query(query);
 
-    return result.rows;
-}
+  return result.rows;
+};
 
-export { getAllOrganizations }  
+export { getAllOrganizations };
