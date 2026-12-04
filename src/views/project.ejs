@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+    <main>
+        <p class="eyebrow">Service project</p>
+        <h1>
+            <%= project.project_title %>
+        </h1>
+        <p class="intro">
+            <%= project.description %>
+        </p>
+        <dl class="project-facts">
+            <dt>Date</dt>
+            <dd>
+                <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric' , month: 'long' ,
+                    day: 'numeric' , timeZone: 'UTC' }) %>
+            </dd>
+            <dt>Location</dt>
+            <dd>
+                <%= project.location %>
+            </dd>
+            <dt>Organization</dt>
+            <dd><a href="/organization/<%= project.organization_id %>">
+                    <%= project.organization_name %>
+                </a></dd>
+        </dl>
+        <p><a href="/projects">&larr; Back to upcoming projects</a></p>
+    </main>
+    <%- include('partials/footer') %>

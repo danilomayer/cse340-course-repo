@@ -23,6 +23,7 @@ const getProjectsByOrganizationId = async (organizationId) => {
         SELECT project_id,
                organization_id,
                project_title,
+               description,
                location,
                date
         FROM public.projects
@@ -36,5 +37,50 @@ const getProjectsByOrganizationId = async (organizationId) => {
     return result.rows;
 };
 
+const getUpcomingProjects = async (number_of_projects) => {
+    const query = `
+        SELECT projects.project_id,
+               projects.project_title,
+               projects.description,
+               projects.date,
+               projects.location,
+               projects.organization_id,
+               organization.name AS organization_name
+        FROM public.projects
+        JOIN public.organization
+          ON projects.organization_id = organization.organization_id
+        WHERE projects.date >= CURRENT_DATE
+        ORDER BY projects.date, projects.project_id
+        LIMIT $1;
+    `;
+
+    const queryParams = [number_of_projects];
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
+
+const getProjectDetails = async (id) => {
+    const query = `
+        SELECT projects.project_id,
+               projects.project_title,
+               projects.description,
+               projects.date,
+               projects.location,
+               projects.organization_id,
+               organization.name AS organization_name
+        FROM public.projects
+        JOIN public.organization
+          ON projects.organization_id = organization.organization_id
+        WHERE projects.project_id = $1;
+    `;
+
+    const queryParams = [id];
+    const result = await db.query(query, queryParams);
+
+    // Return the first row of the result set, or null if no rows are found
+    return result.rows.length > 0 ? result.rows[0] : null;
+};
+
 // Export the model functions
-export { getAllProjects, getProjectsByOrganizationId };
+export { getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails };

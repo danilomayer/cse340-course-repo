@@ -403,3 +403,41 @@ footer {
         gap: 18px;
     }
 }
+
+.project-facts {
+    background: var(--surface);
+    border-left: 5px solid var(--coral);
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 10px 24px;
+    grid-template-columns: 130px 1fr;
+    margin: 32px 0;
+    padding: 25px 28px;
+}
+
+.project-facts dt {
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.project-facts dd {
+    margin: 0;
+}
+
+.project-item p a {
+    color: var(--teal-dark);
+}
+
+@media (max-width: 760px) {
+    .project-facts {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .project-facts dd {
+        margin-bottom: 12px;
+    }
+}

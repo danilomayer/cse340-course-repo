@@ -83,10 +83,14 @@ WHERE NOT EXISTS (
 CREATE TABLE IF NOT EXISTS projects (
     project_id SERIAL PRIMARY KEY,
     project_title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
     date DATE NOT NULL,
     location VARCHAR(200) NOT NULL,
     organization_id INTEGER NOT NULL REFERENCES organization (organization_id)
 );
+
+-- For databases that already have the projects table without a description
+ALTER TABLE projects ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT '';
 
 INSERT INTO projects (date, project_title, location, organization_id)
 SELECT project.date, project.project_title, project.location, organization.organization_id
@@ -138,6 +142,29 @@ FROM (
 ) AS sample (project_title, location)
 WHERE projects.project_title = sample.project_title
   AND projects.location = 'Location to be announced';
+
+UPDATE projects
+SET description = sample.description
+FROM (
+    VALUES
+        ('Park Trail Restoration', 'Volunteers repair eroded sections of the riverside trail, replace worn signs, and clear overgrown brush so the park stays safe and welcoming.'),
+        ('Community Playground Repairs', 'Help sand, paint, and repair play equipment so neighborhood children have a safe place to play.'),
+        ('Neighborhood Accessibility Improvements', 'Build ramps and install handrails to make the community center easier to reach for neighbors of every ability.'),
+        ('Community Garden Path Construction', 'Lay gravel and edging to build accessible paths through the community garden.'),
+        ('Riverwalk Clean-Up and Repair', 'Pick up litter along the riverwalk and repair railings and benches for everyone who uses it.'),
+        ('Community Seedling Giveaway', 'Hand out free vegetable and herb seedlings and share simple tips for growing food at home.'),
+        ('School Garden Planting Day', 'Work with students to plant raised beds and learn where fresh food comes from.'),
+        ('Neighborhood Compost Workshop', 'A hands-on workshop that teaches residents how to turn kitchen scraps into rich compost.'),
+        ('Urban Orchard Care Day', 'Prune, mulch, and water the neighborhood fruit trees so they produce well for the community.'),
+        ('Community Harvest Festival', 'A neighborhood celebration with produce stands, cooking demos, and family activities.'),
+        ('Food Bank Volunteer Day', 'Sort donations and pack food boxes to help families in the county get the meals they need.'),
+        ('Senior Center Technology Help', 'Volunteers help seniors with phones, tablets, and email so they can stay connected.'),
+        ('Community Clothing Drive', 'Collect, sort, and distribute gently used clothing to neighbors in need.'),
+        ('Youth Mentoring Kickoff', 'Meet local young people and begin mentoring pairs focused on school, skills, and confidence.'),
+        ('Neighborhood Resource Fair', 'Connect residents with local services, health screenings, and community programs in one place.')
+) AS sample (project_title, description)
+WHERE projects.project_title = sample.project_title
+  AND projects.description = '';
 
 CREATE TABLE IF NOT EXISTS project_categories (
     category_id SERIAL PRIMARY KEY,
