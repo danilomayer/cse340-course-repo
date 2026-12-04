@@ -1,5 +1,6 @@
 // Import any needed model functions
-import { getAllOrganizations } from '../models/organizations.js';
+import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
+import { getProjectsByOrganizationId } from '../models/projects.js';
 
 // Define any controller functions
 const showOrganizationsPage = async (req, res) => {
@@ -9,5 +10,30 @@ const showOrganizationsPage = async (req, res) => {
     res.render('organizations', { title, organizations });
 };
 
+const showOrganizationDetailsPage = async (req, res, next) => {
+    const organizationId = Number(req.params.id);
+
+    // A non-numeric id (like /organization/abc) can never match an organization
+    if (!Number.isInteger(organizationId)) {
+        const err = new Error('Organization Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const organizationDetails = await getOrganizationDetails(organizationId);
+
+    // No organization with this id: send a 404 to the global error handler
+    if (!organizationDetails) {
+        const err = new Error('Organization Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const projects = await getProjectsByOrganizationId(organizationId);
+    const title = 'Organization Details';
+
+    res.render('organization', { title, organizationDetails, projects });
+};
+
 // Export any controller functions
-export { showOrganizationsPage };
+export { showOrganizationsPage, showOrganizationDetailsPage };

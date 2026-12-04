@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+    <main>
+        <p class="eyebrow">Partner organization</p>
+        <h1>
+            <%= organizationDetails.name %>
+        </h1>
+        <section class="org-detail">
+            <img class="org-logo" src="/images/<%= organizationDetails.logo %>"
+                alt="<%= organizationDetails.name %> logo">
+            <div>
+                <p class="intro">
+                    <%= organizationDetails.description %>
+                </p>
+                <p><a href="mailto:<%= organizationDetails.contact_email %>">
+                        <%= organizationDetails.contact_email %>
+                    </a></p>
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <h2>Service Projects</h2>
+        </div>
+        <% if (projects.length> 0) { %>
+            <ul class="project-list">
+                <% projects.forEach(project=> { %>
+                    <li class="project-item">
+                        <div class="project-type">
+                            <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric' , month: 'long' ,
+                                day: 'numeric' , timeZone: 'UTC' }) %>
+                        </div>
+                        <div>
+                            <h3><a href="/project/<%= project.project_id %>">
+                                    <%= project.project_title %>
+                                </a></h3>
+                            <p>
+                                <%= project.location %>
+                            </p>
+                        </div>
+                    </li>
+                    <% }) %>
+            </ul>
+            <% } else { %>
+                <p>This organization has no service projects yet.</p>
+                <% } %>
+    </main>
+    <%- include('partials/footer') %>

@@ -369,3 +369,37 @@ footer {
         margin: 0 20px;
     }
 }
+
+.org-detail {
+    align-items: center;
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+.org-logo {
+    flex: 0 0 140px;
+    height: 140px;
+    object-fit: contain;
+    width: 140px;
+}
+
+.card h3 a,
+.project-item h3 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.card h3 a:hover,
+.project-item h3 a:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .org-detail {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
