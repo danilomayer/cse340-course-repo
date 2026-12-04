@@ -17,6 +17,20 @@
             <dd>
                 <%= project.location %>
             </dd>
+            <dt>Categories</dt>
+            <dd>
+                <% if (categories.length> 0) { %>
+                    <ul class="tag-list" aria-label="Project categories">
+                        <% categories.forEach(category=> { %>
+                            <li><a class="tag" href="/category/<%= category.category_id %>">
+                                    <%= category.name %>
+                                </a></li>
+                            <% }) %>
+                    </ul>
+                    <% } else { %>
+                        No categories yet.
+                        <% } %>
+            </dd>
             <dt>Organization</dt>
             <dd><a href="/organization/<%= project.organization_id %>">
                     <%= project.organization_name %>

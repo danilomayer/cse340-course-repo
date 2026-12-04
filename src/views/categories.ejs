@@ -1,14 +1,20 @@
 <%- include('partials/header') %>
     <main>
         <p class="eyebrow">Explore service opportunities</p>
-        <h1><%= title %></h1>
+        <h1>
+            <%= title %>
+        </h1>
         <section class="category-grid" aria-label="Project categories">
-            <% categories.forEach((category, index) => { %>
+            <% categories.forEach((category, index)=> { %>
                 <article class="category-card" data-number="<%= String(index + 1).padStart(2, '0') %>">
-                    <h3><%= category.name %></h3>
-                    <p><%= category.description %></p>
+                    <h3><a href="/category/<%= category.category_id %>">
+                            <%= category.name %>
+                        </a></h3>
+                    <p>
+                        <%= category.description %>
+                    </p>
                 </article>
-            <% }) %>
+                <% }) %>
         </section>
     </main>
     <%- include('partials/footer') %>
