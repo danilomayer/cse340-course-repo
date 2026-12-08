@@ -55,5 +55,29 @@ const createOrganization = async (name, description, contactEmail, logoFilename)
   return result.rows[0].organization_id;
 };
 
+const updateOrganization = async (organizationId, name, description, contactEmail, logoFilename) => {
+  const query = `
+        UPDATE public.organization
+        SET name = $1, description = $2, contact_email = $3, logo = $4
+        WHERE organization_id = $5
+        RETURNING organization_id;
+    `;
+
+  const queryParams = [name, description, contactEmail, logoFilename, organizationId];
+  const result = await db.query(query, queryParams);
+
+  if (result.rows.length === 0) {
+    const err = new Error('Organization not found');
+    err.status = 404;
+    throw err;
+  }
+
+  if (process.env.ENABLE_SQL_LOGGING === 'true') {
+    console.log('Updated organization with ID:', organizationId);
+  }
+
+  return result.rows[0].organization_id;
+};
+
 // Export the model functions
-export { getAllOrganizations, getOrganizationDetails, createOrganization };
+export { getAllOrganizations, getOrganizationDetails, createOrganization, updateOrganization };
