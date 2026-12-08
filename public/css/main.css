@@ -619,3 +619,40 @@ button[type='submit']:hover {
         width: calc(100% - 40px);
     }
 }
+
+/* Checkbox groups */
+fieldset {
+    border: 0;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+legend {
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.checkbox-item {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.checkbox-item input[type='checkbox'] {
+    accent-color: var(--teal-dark);
+    flex: 0 0 22px;
+    height: 22px;
+    width: 22px;
+}
+
+.checkbox-item label {
+    font-weight: 400;
+    margin: 0;
+}
+
+input[type='checkbox']:focus-visible {
+    outline: 3px solid var(--teal-dark);
+    outline-offset: 2px;
+}
