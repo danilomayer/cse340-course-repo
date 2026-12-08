@@ -527,6 +527,7 @@ label {
 input[type='text'],
 input[type='email'],
 input[type='date'],
+input[type='password'],
 select,
 textarea {
     background: #fff;
@@ -546,6 +547,7 @@ textarea {
 input[type='text']:focus-visible,
 input[type='email']:focus-visible,
 input[type='date']:focus-visible,
+input[type='password']:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 button:focus-visible {
@@ -655,4 +657,10 @@ legend {
 input[type='checkbox']:focus-visible {
     outline: 3px solid var(--teal-dark);
     outline-offset: 2px;
+}
+
+.form-help {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 6px 0 0;
 }
