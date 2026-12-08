@@ -169,8 +169,11 @@ WHERE projects.project_title = sample.project_title
 CREATE TABLE IF NOT EXISTS project_categories (
     category_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
-    description TEXT NOT NULL
+    description TEXT NOT NULL DEFAULT ''
 );
+
+-- Categories created from the website only have a name, so description defaults to empty
+ALTER TABLE project_categories ALTER COLUMN description SET DEFAULT '';
 
 INSERT INTO project_categories (name, description)
 VALUES

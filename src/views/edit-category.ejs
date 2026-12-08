@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+
+        <form action="/edit-category/<%= category.category_id %>" method="POST">
+            <div class="form-group">
+                <label for="name">Category Name</label>
+                <input type="text" id="name" name="name" value="<%= category.name %>" maxlength="100" required />
+            </div>
+
+            <button type="submit">Update Category</button>
+        </form>
+
+        <p><a href="/category/<%= category.category_id %>">&larr; Back to category</a></p>
+    </main>
+    <%- include('partials/footer') %>
