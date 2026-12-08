@@ -1,5 +1,5 @@
 // Import any needed model functions
-import { getUpcomingProjects, getProjectDetails, createProject } from '../models/projects.js';
+import { getUpcomingProjects, getProjectDetails, createProject, updateProject } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { body, validationResult } from 'express-validator';
@@ -98,11 +98,77 @@ const processNewProjectForm = async (req, res) => {
     }
 };
 
+const showEditProjectForm = async (req, res, next) => {
+    const projectId = Number(req.params.id);
+
+    // A non-numeric id (like /edit-project/abc) can never match a project
+    if (!Number.isInteger(projectId)) {
+        const err = new Error('Project Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const projectDetails = await getProjectDetails(projectId);
+
+    // No project with this id: send a 404 to the global error handler
+    if (!projectDetails) {
+        const err = new Error('Project Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const organizations = await getAllOrganizations();
+
+    // A date input needs YYYY-MM-DD. The database driver returns a Date at local midnight,
+    // so the local year, month and day are the stored values.
+    const projectDate = projectDetails.date;
+    const formattedDate = [
+        projectDate.getFullYear(),
+        String(projectDate.getMonth() + 1).padStart(2, '0'),
+        String(projectDate.getDate()).padStart(2, '0')
+    ].join('-');
+
+    const title = 'Edit Service Project';
+
+    res.render('edit-project', { title, projectDetails, organizations, formattedDate });
+};
+
+const processEditProjectForm = async (req, res, next) => {
+    const projectId = Number(req.params.id);
+
+    if (!Number.isInteger(projectId)) {
+        const err = new Error('Project Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    // Check for validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        // Loop through validation errors and flash them
+        errors.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        // Redirect back to the edit project form
+        return res.redirect(`/edit-project/${projectId}`);
+    }
+
+    const { title, description, location, date, organizationId } = req.body;
+
+    await updateProject(projectId, title, description, location, date, organizationId);
+
+    req.flash('success', 'Service project updated successfully!');
+    res.redirect(`/project/${projectId}`);
+};
+
 // Export any controller functions
 export {
     showProjectsPage,
     showProjectDetailsPage,
     showNewProjectForm,
     processNewProjectForm,
+    showEditProjectForm,
+    processEditProjectForm,
     projectValidation
 };
