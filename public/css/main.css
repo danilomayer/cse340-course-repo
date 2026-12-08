@@ -526,6 +526,8 @@ label {
 
 input[type='text'],
 input[type='email'],
+input[type='date'],
+select,
 textarea {
     background: #fff;
     border: 1px solid #5b6b73;
@@ -543,6 +545,8 @@ textarea {
 
 input[type='text']:focus-visible,
 input[type='email']:focus-visible,
+input[type='date']:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--teal-dark);
