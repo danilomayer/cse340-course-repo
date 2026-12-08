@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
-import { createUser } from '../models/users.js';
+import { createUser, authenticateUser } from '../models/users.js';
 
 // Define validation rules for the registration form
 const registrationValidation = [
@@ -61,4 +61,59 @@ const processUserRegistrationForm = async (req, res) => {
     }
 };
 
-export { showUserRegistrationForm, processUserRegistrationForm, registrationValidation };
+const showLoginForm = (req, res) => {
+    res.render('login', { title: 'Login' });
+};
+
+const processLoginForm = async (req, res) => {
+    // Emails are stored trimmed and lowercase (see registration), so match that here
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const password = req.body.password;
+
+    try {
+        const user = typeof password === 'string' ? await authenticateUser(email, password) : null;
+
+        if (user) {
+            // Start a fresh session ID on login so an old session ID cannot be reused
+            await new Promise((resolve, reject) => {
+                req.session.regenerate((error) => (error ? reject(error) : resolve()));
+            });
+
+            // Store user info in session
+            req.session.user = user;
+            req.flash('success', 'Login successful!');
+
+            if (res.locals.NODE_ENV === 'development') {
+                console.log('User logged in:', user);
+            }
+
+            res.redirect('/');
+        } else {
+            req.flash('error', 'Invalid email or password.');
+            res.redirect('/login');
+        }
+    } catch (error) {
+        console.error('Error during login:', error);
+        req.flash('error', 'An error occurred during login. Please try again.');
+        res.redirect('/login');
+    }
+};
+
+const processLogout = async (req, res) => {
+    // Remove only the user, so the session can still carry the flash message below
+    if (req.session.user) {
+        delete req.session.user;
+    }
+
+    req.flash('success', 'Logout successful!');
+    res.redirect('/login');
+};
+
+export {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    registrationValidation,
+    showLoginForm,
+    processLoginForm,
+    processLogout
+};
