@@ -525,6 +525,7 @@ label {
 }
 
 input[type='text'],
+input[type='email'],
 textarea {
     background: #fff;
     border: 1px solid #5b6b73;
@@ -541,6 +542,7 @@ textarea {
 }
 
 input[type='text']:focus-visible,
+input[type='email']:focus-visible,
 textarea:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--teal-dark);
