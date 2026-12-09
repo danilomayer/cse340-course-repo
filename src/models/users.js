@@ -61,4 +61,18 @@ const authenticateUser = async (email, password) => {
     return user;
 };
 
-export { createUser, authenticateUser };
+const getAllUsers = async () => {
+    // Never select password_hash here: this list is shown on a web page
+    const query = `
+        SELECT u.user_id, u.name, u.email, r.role_name
+        FROM public.users u
+        LEFT JOIN public.roles r ON u.role_id = r.role_id
+        ORDER BY u.name, u.user_id;
+    `;
+
+    const result = await db.query(query);
+
+    return result.rows;
+};
+
+export { createUser, authenticateUser, getAllUsers };

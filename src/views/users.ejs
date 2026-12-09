@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+    <main>
+        <p class="eyebrow">Administration</p>
+        <h1>
+            <%= title %>
+        </h1>
+
+        <% if (users.length> 0) { %>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption class="visually-hidden">All registered users and their roles</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email (Username)</th>
+                            <th scope="col">Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(registeredUser=> { %>
+                            <tr>
+                                <td>
+                                    <%= registeredUser.name %>
+                                </td>
+                                <td>
+                                    <%= registeredUser.email %>
+                                </td>
+                                <td>
+                                    <%= registeredUser.role_name || 'No role' %>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+            </div>
+            <% } else { %>
+                <p>No users have registered yet.</p>
+                <% } %>
+
+                    <p><a href="/dashboard">&larr; Back to dashboard</a></p>
+    </main>
+    <%- include('partials/footer') %>
