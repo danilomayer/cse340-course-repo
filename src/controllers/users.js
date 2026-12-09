@@ -17,7 +17,7 @@ const registrationValidation = [
     // bcrypt only uses the first 72 bytes of a password, so longer ones are rejected
     body('password')
         .notEmpty().withMessage('Password is required')
-        .isLength({ min: 8, max: 72 }).withMessage('Password must be between 8 and 72 characters')
+        .isLength({ min: 6, max: 72 }).withMessage('Password must be between 6 and 72 characters')
 ];
 
 const showUserRegistrationForm = (req, res) => {
@@ -118,6 +118,32 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
+/**
+ * Middleware factory to require a specific role for route access.
+ * Returns a middleware function that checks if the user has the required role.
+ *
+ * @param {string} role - The role name required (e.g., 'admin', 'user')
+ * @returns {Function} Express middleware function
+ */
+const requireRole = (role) => {
+    return (req, res, next) => {
+        // Check if user is logged in first
+        if (!req.session || !req.session.user) {
+            req.flash('error', 'You must be logged in to access this page.');
+            return res.redirect('/login');
+        }
+
+        // Check if user's role matches the required role
+        if (req.session.user.role_name !== role) {
+            req.flash('error', 'You do not have permission to access this page.');
+            return res.redirect('/');
+        }
+
+        // User has required role, continue
+        next();
+    };
+};
+
 const showDashboard = (req, res) => {
     const user = req.session.user;
 
@@ -136,5 +162,6 @@ export {
     processLoginForm,
     processLogout,
     requireLogin,
+    requireRole,
     showDashboard
 };

@@ -30,14 +30,18 @@
                     <% } else { %>
                         No categories yet.
                         <% } %>
-                            <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+                            <% if (user && user.role_name==='admin' ) { %>
+                                <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+                                <% } %>
             </dd>
             <dt>Organization</dt>
             <dd><a href="/organization/<%= project.organization_id %>">
                     <%= project.organization_name %>
                 </a></dd>
         </dl>
-        <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
-        <p><a href="/projects">&larr; Back to upcoming projects</a></p>
+        <% if (user && user.role_name==='admin' ) { %>
+            <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+            <% } %>
+                <p><a href="/projects">&larr; Back to upcoming projects</a></p>
     </main>
     <%- include('partials/footer') %>
