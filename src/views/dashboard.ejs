@@ -15,6 +15,40 @@
             <p><a href="/users">View All Users</a></p>
             <% } %>
 
+                <div class="section-heading">
+                    <h2>My Volunteer Projects</h2>
+                </div>
+                <% if (volunteerProjects.length> 0) { %>
+                    <ul class="project-list">
+                        <% volunteerProjects.forEach(project=> { %>
+                            <li class="project-item">
+                                <div class="project-type">
+                                    <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric' ,
+                                        month: 'long' , day: 'numeric' , timeZone: 'UTC' }) %>
+                                </div>
+                                <div>
+                                    <h3><a href="/project/<%= project.project_id %>">
+                                            <%= project.project_title %>
+                                        </a></h3>
+                                    <p>
+                                        <%= project.location %> &middot; <em><a
+                                                    href="/organization/<%= project.organization_id %>">
+                                                    <%= project.organization_name %>
+                                                </a></em>
+                                    </p>
+                                    <form class="inline-form" action="/unvolunteer/<%= project.project_id %>"
+                                        method="POST">
+                                        <input type="hidden" name="returnTo" value="dashboard">
+                                        <button type="submit" class="button-secondary">Remove me as a volunteer</button>
+                                    </form>
+                                </div>
+                            </li>
+                            <% }) %>
+                    </ul>
+                    <% } else { %>
+                        <p>You have not signed up to volunteer for any projects yet. Browse the <a
+                                href="/projects">upcoming projects</a> to find one.</p>
+                        <% } %>
     </main>
 
     <%- include('partials/footer') %>

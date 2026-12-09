@@ -706,3 +706,41 @@ input[type='checkbox']:focus-visible {
     white-space: nowrap;
     width: 1px;
 }
+
+/* Volunteer controls */
+.inline-form {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    display: block;
+    max-width: none;
+    padding: 0;
+}
+
+.inline-form button.button-secondary {
+    background: transparent;
+    border: 2px solid var(--teal-dark);
+    color: var(--teal-dark);
+    padding: 8px 20px;
+}
+
+.inline-form button.button-secondary:hover {
+    background: var(--teal-dark);
+    color: #fff;
+}
+
+.volunteer-box {
+    background: var(--surface);
+    border-left: 5px solid var(--teal);
+    box-shadow: var(--shadow);
+    margin: 32px 0;
+    padding: 25px 28px;
+}
+
+.volunteer-box h2 {
+    font-size: 1.4rem;
+}
+
+.project-item .inline-form {
+    margin-top: 14px;
+}

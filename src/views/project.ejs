@@ -42,6 +42,23 @@
         <% if (user && user.role_name==='admin' ) { %>
             <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
             <% } %>
-                <p><a href="/projects">&larr; Back to upcoming projects</a></p>
+                <% if (isLoggedIn) { %>
+                    <section class="volunteer-box" aria-labelledby="volunteer-heading">
+                        <h2 id="volunteer-heading">Volunteer</h2>
+                        <% if (isVolunteering) { %>
+                            <p>You are volunteering for this project.</p>
+                            <form class="inline-form" action="/unvolunteer/<%= project.project_id %>" method="POST">
+                                <button type="submit" class="button-secondary">Remove me as a volunteer</button>
+                            </form>
+                            <% } else { %>
+                                <p>Want to help? Sign up to volunteer for this project.</p>
+                                <form class="inline-form" action="/volunteer/<%= project.project_id %>" method="POST">
+                                    <button type="submit">Volunteer for this project</button>
+                                </form>
+                                <% } %>
+                    </section>
+                    <% } %>
+
+                        <p><a href="/projects">&larr; Back to upcoming projects</a></p>
     </main>
     <%- include('partials/footer') %>

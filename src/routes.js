@@ -43,6 +43,7 @@ import {
     showDashboard,
     showUsersPage
 } from './controllers/users.js';
+import { processVolunteerSignup, processVolunteerRemoval } from './controllers/volunteers.js';
 
 const router = express.Router();
 
@@ -111,6 +112,10 @@ router.get('/logout', processLogout);
 
 // Protected dashboard route
 router.get('/dashboard', requireLogin, showDashboard);
+
+// Volunteer routes (logged-in users only)
+router.post('/volunteer/:projectId', requireLogin, processVolunteerSignup);
+router.post('/unvolunteer/:projectId', requireLogin, processVolunteerRemoval);
 
 // Admin-only users page
 router.get('/users', requireRole('admin'), showUsersPage);
